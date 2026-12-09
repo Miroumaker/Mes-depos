@@ -82,7 +82,12 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.primary{backgro
    <div style="margin-top:18px" class="stat-label">المبلغ المصروف هذا الشهر</div><div class="stat-value" id="budgetSpent">0 دج</div>
    <div class="track" style="margin-top:12px"><div class="fill" id="budgetFill" style="width:0%"></div></div>
    <div class="row" style="margin-top:10px"><span class="stat-label">المتبقي</span><b id="budgetRemaining">—</b></div>
-   <p class="notice">الميزانية مرجع شخصي ويمكنك تعديلها في أي وقت.</p>
+   <div style="margin-top:18px;padding:15px;background:var(--green2);border-radius:14px">
+    <div class="stat-label">المبلغ المقترح لصرفه يوميًا</div>
+    <div class="stat-value" id="dailyBudget" style="font-size:26px;color:var(--green)">—</div>
+    <div class="notice" id="dailyBudgetInfo" style="margin-top:6px">يُحتسب هذا المبلغ على الأيام المتبقية باستثناء أيام الجمعة.</div>
+   </div>
+   <p class="notice">الجمعة لا تدخل في حساب المبلغ اليومي، لكن أي مصروف تسجله يوم الجمعة يُخصم من المبلغ المتبقي ويؤثر في الحساب الجديد. الميزانية مرجع شخصي ويمكنك تعديلها في أي وقت.</p>
   </div>
  </section>
 
@@ -149,7 +154,30 @@ function clearFilters(){['searchText','filterCategory','filterFrom','filterTo'].
 function changeMonth(n){statsDate.setMonth(statsDate.getMonth()+n);renderStats()}
 function renderStats(){let m=iso(new Date(statsDate.getFullYear(),statsDate.getMonth(),1)).slice(0,7),arr=expenses.filter(e=>monthKey(e.date)===m),total=sum(arr);$('statsMonth').textContent=new Intl.DateTimeFormat('ar-DZ',{month:'long',year:'numeric'}).format(statsDate);$('statsTotal').textContent=money(total);let grouped=CATS.map(c=>({name:c[1],emoji:c[0],v:sum(arr.filter(e=>e.category===c[1]))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);$('categoryBars').innerHTML=grouped.length?grouped.map(x=>`<div class="barrow"><div class="barlabel"><span>${x.emoji} ${x.name}</span><b>${money(x.v)} · ${Math.round(x.v/total*100)}%</b></div><div class="track"><div class="fill" style="width:${x.v/total*100}%"></div></div></div>`).join(''):'<div class="empty">لا توجد مصاريف هذا الشهر.</div>';$('categorySummary').innerHTML=grouped.length?grouped.map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${x.emoji} ${x.name}</span><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">لا توجد بيانات.</div>'}
 function saveBudget(){budget=Math.max(0,Number($('budgetInput').value)||0);persist();alert('تم حفظ الميزانية.')}
-function renderBudget(){if(!$('budgetInput'))return;$('budgetInput').value=budget||'';let spent=sum(expenses.filter(e=>monthKey(e.date)===iso().slice(0,7))),left=budget-spent;$('budgetSpent').textContent=money(spent);$('budgetRemaining').textContent=budget?money(left):'حدد ميزانية';$('budgetRemaining').style.color=left<0?'var(--red)':'var(--green)';$('budgetFill').style.width=budget?Math.min(100,spent/budget*100)+'%':'0%'}
+function renderBudget(){
+ if(!$('budgetInput'))return;
+ $('budgetInput').value=budget||'';
+ let today=new Date(),todayISO=iso(today),currentMonth=todayISO.slice(0,7);
+ let spent=sum(expenses.filter(e=>monthKey(e.date)===currentMonth));
+ let left=budget-spent;
+ $('budgetSpent').textContent=money(spent);
+ $('budgetRemaining').textContent=budget?money(left):'حدد ميزانية';
+ $('budgetRemaining').style.color=left<0?'var(--red)':'var(--green)';
+ $('budgetFill').style.width=budget?Math.min(100,spent/budget*100)+'%':'0%';
+
+ // احتساب اليوم وبقية أيام الشهر، مع استثناء الجمعة (5).
+ let eligibleDays=0;
+ let lastDay=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
+ for(let day=today.getDate();day<=lastDay;day++){
+  let date=new Date(today.getFullYear(),today.getMonth(),day);
+  if(date.getDay()!==5)eligibleDays++;
+ }
+ $('dailyBudget').textContent=budget?(eligibleDays>0&&left>0?money(left/eligibleDays):money(0)):'حدد ميزانيتك أولًا';
+ $('dailyBudgetInfo').textContent=budget
+  ? (left<0?'لقد تجاوزت ميزانيتك بمقدار '+money(Math.abs(left))+'. لا يوجد مبلغ متاح للصرف يوميًا.':
+     eligibleDays>0?'المتبقي '+eligibleDays+' يومًا مؤهلًا حتى نهاية الشهر، دون احتساب أيام الجمعة.':'لا توجد أيام مؤهلة متبقية للصرف في هذا الشهر.')
+  : 'يُحتسب المبلغ على الأيام المتبقية باستثناء أيام الجمعة.';
+}
 function exportData(){let blob=new Blob([JSON.stringify({app:'مصاريفي',version:1,expenses,budget},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-مصاريفي-'+iso()+'.json';a.click();URL.revokeObjectURL(a.href)}
 $('importFile').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.expenses))throw Error();if(confirm('سيؤدي الاستيراد إلى استبدال البيانات الحالية. هل تريد المتابعة؟')){expenses=d.expenses;budget=Number(d.budget)||0;persist();alert('تم استيراد النسخة الاحتياطية.')}}catch{alert('الملف غير صالح.')}ev.target.value=''}
 function resetAll(){if(confirm('تنبيه: سيتم حذف جميع مصاريفك وميزانيتك. هل تريد المتابعة؟')&&confirm('هل تؤكد الحذف نهائيا؟')){expenses=[];budget=0;persist();alert('تم حذف البيانات.')}}
