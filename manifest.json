@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Mes Dépenses | مصاريفي",
-  "short_name": "Dépenses",
-  "description": "Gestionnaire personnel de dépenses bilingue arabe et français, utilisable hors ligne",
-  "lang": "fr",
+  "name": "مصاريفي",
+  "short_name": "مصاريفي",
+  "description": "تطبيق لإدارة المصاريف الشخصية والميزانية باللغة العربية ويعمل دون إنترنت",
+  "lang": "ar",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

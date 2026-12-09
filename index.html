@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#176b55">
-<meta name="description" content="Gestionnaire personnel de dépenses hors ligne">
+<meta name="description" content="تطبيق لإدارة المصاريف الشخصية والميزانية يعمل دون إنترنت">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Mes Dépenses</title>
+<title>مصاريفي</title>
 <style>
 :root{--green:#176b55;--green2:#e8f4ef;--bg:#f4f7f5;--card:#fff;--text:#17231e;--muted:#718078;--red:#c54b4b;--line:#e4ebe7;--shadow:0 5px 20px #173c2c0c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:86px}
@@ -27,39 +27,39 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.primary{backgro
 </head>
 <body>
 <header>
- <div class="top"><div><div class="brand">Mes Dépenses</div><div class="sub">Votre budget, simplement.</div></div><div style="display:flex;align-items:center;gap:10px"><button id="languageToggle" class="secondary" style="background:#ffffff24;color:white;border:1px solid #ffffff55">العربية</button><div style="font-size:26px">🧾</div></div></div>
- <div class="balance"><small>Total des dépenses ce mois</small><strong id="heroTotal">0 DA</strong><small id="heroCount">0 opération</small></div>
+ <div class="top"><div><div class="brand">مصاريفي</div><div class="sub">إدارة مصاريفك بسهولة</div></div><div style="display:flex;align-items:center;gap:10px"><div style="font-size:26px">🧾</div></div></div>
+ <div class="balance"><small>إجمالي مصاريف هذا الشهر</small><strong id="heroTotal">0 دج</strong><small id="heroCount">0 opération</small></div>
 </header>
 <main>
  <nav class="tabs">
-  <button class="tab active" data-tab="home">Accueil</button>
-  <button class="tab" data-tab="history">Historique</button>
-  <button class="tab" data-tab="stats">Statistiques</button>
-  <button class="tab" data-tab="budget">Budget</button>
-  <button class="tab" data-tab="settings">Données</button>
+  <button class="tab active" data-tab="home">الرئيسية</button>
+  <button class="tab" data-tab="history">السجل</button>
+  <button class="tab" data-tab="stats">الإحصائيات</button>
+  <button class="tab" data-tab="budget">الميزانية</button>
+  <button class="tab" data-tab="settings">البيانات</button>
  </nav>
 
  <section id="home" class="page">
   <div class="grid">
-   <div class="card"><div class="stat-label">Aujourd'hui</div><div class="stat-value" id="todayTotal">0 DA</div></div>
-   <div class="card"><div class="stat-label">Ce mois</div><div class="stat-value" id="monthTotal">0 DA</div></div>
-   <div class="card"><div class="stat-label">Cette année</div><div class="stat-value" id="yearTotal">0 DA</div></div>
-   <div class="card"><div class="stat-label">Nombre d'opérations</div><div class="stat-value" id="allCount">0</div></div>
+   <div class="card"><div class="stat-label">اليوم</div><div class="stat-value" id="todayTotal">0 دج</div></div>
+   <div class="card"><div class="stat-label">هذا الشهر</div><div class="stat-value" id="monthTotal">0 دج</div></div>
+   <div class="card"><div class="stat-label">هذه السنة</div><div class="stat-value" id="yearTotal">0 دج</div></div>
+   <div class="card"><div class="stat-label">عدد العمليات</div><div class="stat-value" id="allCount">0</div></div>
   </div>
-  <div class="row"><div class="section-title">Dépenses récentes</div><button class="secondary" onclick="showTab('history')">Tout voir</button></div>
+  <div class="row"><div class="section-title">آخر المصاريف</div><button class="secondary" onclick="showTab('history')">عرض الكل</button></div>
   <div class="card" id="recentList"></div>
  </section>
 
  <section id="history" class="page hidden">
-  <div class="section-title">Historique des dépenses</div>
+  <div class="section-title">سجل المصاريف</div>
   <div class="card">
    <div class="formgrid">
-    <div class="field"><label>Rechercher</label><input id="searchText" placeholder="Mot-clé..."></div>
-    <div class="field"><label>Catégorie</label><select id="filterCategory"><option value="">Toutes</option></select></div>
-    <div class="field"><label>Du</label><input type="date" id="filterFrom"></div>
-    <div class="field"><label>Au</label><input type="date" id="filterTo"></div>
+    <div class="field"><label>بحث</label><input id="searchText" placeholder="كلمة البحث..."></div>
+    <div class="field"><label>التصنيف</label><select id="filterCategory"><option value="">الكل</option></select></div>
+    <div class="field"><label>من</label><input type="date" id="filterFrom"></div>
+    <div class="field"><label>إلى</label><input type="date" id="filterTo"></div>
    </div>
-   <div class="row"><b id="filteredSum">0 DA</b><button class="secondary" onclick="clearFilters()">Effacer les filtres</button></div>
+   <div class="row"><b id="filteredSum">0 دج</b><button class="secondary" onclick="clearFilters()">مسح عوامل التصفية</button></div>
   </div>
   <div class="card" style="margin-top:12px" id="historyList"></div>
  </section>
@@ -68,124 +68,166 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.primary{backgro
   <div class="section-title">Statistiques</div>
   <div class="card">
    <div class="monthnav"><button onclick="changeMonth(-1)">‹</button><b id="statsMonth"></b><button onclick="changeMonth(1)">›</button></div>
-   <div class="stat-value" id="statsTotal" style="font-size:26px;margin:12px 0">0 DA</div>
+   <div class="stat-value" id="statsTotal" style="font-size:26px;margin:12px 0">0 دج</div>
    <div id="categoryBars"></div>
   </div>
-  <div class="section-title">Résumé par catégorie</div><div class="card" id="categorySummary"></div>
+  <div class="section-title">ملخص حسب التصنيف</div><div class="card" id="categorySummary"></div>
  </section>
 
  <section id="budget" class="page hidden">
-  <div class="section-title">Budget mensuel</div>
+  <div class="section-title">الميزانية الشهرية</div>
   <div class="card">
-   <div class="field"><label>Votre budget du mois (DA)</label><input type="number" id="budgetInput" min="0" step="100" placeholder="Ex : 30000"></div>
-   <button class="primary" onclick="saveBudget()">Enregistrer le budget</button>
-   <div style="margin-top:18px" class="stat-label">Dépensé ce mois</div><div class="stat-value" id="budgetSpent">0 DA</div>
+   <div class="field"><label>ميزانيتك لهذا الشهر (دج)</label><input type="number" id="budgetInput" min="0" step="100" placeholder="مثال: 30000"></div>
+   <button class="primary" onclick="saveBudget()">حفظ الميزانية</button>
+   <div style="margin-top:18px" class="stat-label">المبلغ المصروف هذا الشهر</div><div class="stat-value" id="budgetSpent">0 دج</div>
    <div class="track" style="margin-top:12px"><div class="fill" id="budgetFill" style="width:0%"></div></div>
-   <div class="row" style="margin-top:10px"><span class="stat-label">Reste</span><b id="budgetRemaining">—</b></div>
+   <div class="row" style="margin-top:10px"><span class="stat-label">المتبقي</span><b id="budgetRemaining">—</b></div>
    <p class="notice">Le budget est un repère personnel. Vous pouvez le modifier à tout moment.</p>
   </div>
  </section>
 
  <section id="settings" class="page hidden">
-  <div class="section-title">Sauvegarde et données</div>
+  <div class="section-title">النسخ الاحتياطي والبيانات</div>
   <div class="card">
    <p style="margin-top:0">Vos dépenses sont enregistrées sur cet appareil. L'application fonctionne hors ligne après son premier chargement.</p>
-   <div class="field"><label>Exporter une sauvegarde</label><button class="secondary" onclick="exportData()">Télécharger mes données (.json)</button></div>
-   <div class="field"><label>Importer une sauvegarde</label><input type="file" id="importFile" accept="application/json"></div>
-   <button class="secondary" onclick="document.getElementById('importFile').click()">Choisir un fichier à importer</button>
+   <div class="field"><label>تصدير نسخة احتياطية</label><button class="secondary" onclick="exportData()">تحميل بياناتي (.json)</button></div>
+   <div class="field"><label>استيراد نسخة احتياطية</label><input type="file" id="importFile" accept="application/json"></div>
+   <button class="secondary" onclick="document.getElementById('importFile').click()">اختيار ملف للاستيراد</button>
    <div class="notice">Conseil : exportez régulièrement une sauvegarde et conservez-la dans vos fichiers personnels. La désinstallation ou l'effacement des données du navigateur peut supprimer les données locales.</div>
   </div>
-  <div class="section-title">À propos</div>
-  <div class="card"><b>Mes Dépenses</b><p class="notice">Version 1.0 · DZD · Stockage local · Fonctionnement hors ligne</p><button class="danger" onclick="resetAll()">Supprimer toutes les données</button></div>
+  <div class="section-title">حول التطبيق</div>
+  <div class="card"><b>مصاريفي</b><p class="notice">الإصدار 1.0 · الدينار الجزائري · تخزين محلي · يعمل دون إنترنت</p><button class="danger" onclick="resetAll()">حذف جميع البيانات</button></div>
  </section>
 </main>
-<div class="bottom"><button class="primary" onclick="openExpenseForm()">＋ Ajouter une dépense</button></div>
+<div class="bottom"><button class="primary" onclick="openExpenseForm()">＋ إضافة مصروف</button></div>
 
 <div id="modal" class="hidden" style="position:fixed;inset:0;background:#101b16a8;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px">
  <div class="card" style="width:min(600px,100%);border-radius:22px;padding:20px;max-height:92vh;overflow:auto">
-  <div class="row"><b id="modalTitle">Nouvelle dépense</b><button class="smallbtn" onclick="closeModal()">Fermer ✕</button></div>
+  <div class="row"><b id="modalTitle">مصروف جديد</b><button class="smallbtn" onclick="closeModal()">إغلاق ✕</button></div>
   <form id="expenseForm" style="margin-top:15px">
    <input type="hidden" id="editId">
-   <div class="field"><label>Libellé *</label><input id="label" required maxlength="70" placeholder="Ex : Courses, transport..."></div>
+   <div class="field"><label>اسم المصروف *</label><input id="label" required maxlength="70" placeholder="مثال: مشتريات، نقل..."></div>
    <div class="formgrid">
-    <div class="field"><label>Montant (DA) *</label><input id="amount" required type="number" min="1" step="1" inputmode="numeric" placeholder="0"></div>
-    <div class="field"><label>Date *</label><input id="date" required type="date"></div>
-    <div class="field full"><label>Catégorie</label><select id="category"></select></div>
-    <div class="field full"><label>Note (facultatif)</label><textarea id="note" rows="2" maxlength="180" placeholder="Détail..."></textarea></div>
+    <div class="field"><label>المبلغ (دج) *</label><input id="amount" required type="number" min="1" step="1" inputmode="numeric" placeholder="0"></div>
+    <div class="field"><label>التاريخ *</label><input id="date" required type="date"></div>
+    <div class="field full"><label>التصنيف</label><select id="category"></select></div>
+    <div class="field full"><label>ملاحظة (اختياري)</label><textarea id="note" rows="2" maxlength="180" placeholder="تفاصيل..."></textarea></div>
    </div>
-   <button class="primary" style="width:100%" type="submit">Enregistrer</button>
+   <button class="primary" style="width:100%" type="submit">حفظ</button>
   </form>
  </div>
 </div>
 <script>
 const CATS=[
- ['🍽️','Alimentation'],['🚕','Transport'],['🏠','Logement'],['🧾','Factures'],['👕','Vêtements'],['📱','Téléphone'],['💊','Santé'],['🎮','Loisirs'],['🎁','Cadeaux'],['🛒','Achats'],['📚','Études'],['📦','Autres']
+ ['🍽️','Alimentation'],['🚕','Transport'],['🏠','Logement'],['🧾','Factures'],['👕','Vêtements'],['📱','Téléphone'],['💊','Santé'],['🎮','Loisirs'],['🎁','Cadeaux'],['🛒','Achats'],['📚','Études'],['📦','إلىtres']
 ];
 const $=id=>document.getElementById(id);
 let expenses=load('md_expenses',[]), budget=load('md_budget',0), statsDate=new Date();
+const oldCategoryNames={Alimentation:'طعام',Transport:'النقل',Logement:'السكن',Factures:'الفواتير',Vêtements:'الملابس',Téléphone:'الهاتف',Santé:'الصحة',Loisirs:'الترفيه',Cadeaux:'الهدايا',Achats:'المشتريات',Études:'الدراسة',Autres:'أخرى'};
+expenses=expenses.map(e=>({...e,category:oldCategoryNames[e.category]||e.category}));
+
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function persist(){localStorage.setItem('md_expenses',JSON.stringify(expenses));localStorage.setItem('md_budget',JSON.stringify(budget));render()}
-function money(n){return new Intl.NumberFormat('fr-DZ',{maximumFractionDigits:0}).format(n||0)+' DA'}
+function money(n){return new Intl.NumberFormat('ar-DZ',{maximumFractionDigits:0}).format(n||0)+' دج'}
 function iso(d=new Date()){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
 function monthKey(s){return s.slice(0,7)}
 function sum(arr){return arr.reduce((a,e)=>a+Number(e.amount),0)}
 function catEmoji(name){return (CATS.find(c=>c[1]===name)||['•'])[0]}
-function fillCategories(){['category','filterCategory'].forEach(id=>{let el=$(id);el.innerHTML=id==='filterCategory'?'<option value="">Toutes</option>':'';CATS.forEach(c=>el.add(new Option(c[0]+' '+c[1],c[1])))})}
+function fillCategories(){['category','filterCategory'].forEach(id=>{let el=$(id);el.innerHTML=id==='filterCategory'?'<option value="">الكل</option>':'';CATS.forEach(c=>el.add(new Option(c[0]+' '+c[1],c[1])))})}
 function showTab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='history')renderHistory();if(id==='stats')renderStats();if(id==='budget')renderBudget();window.scrollTo(0,0)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function openExpenseForm(e=null){$('expenseForm').reset();$('editId').value=e?.id||'';$('modalTitle').textContent=e?'Modifier la dépense':'Nouvelle dépense';$('label').value=e?.label||'';$('amount').value=e?.amount||'';$('date').value=e?.date||iso();$('category').value=e?.category||'Alimentation';$('note').value=e?.note||'';$('modal').classList.remove('hidden')}
+function openExpenseForm(e=null){$('expenseForm').reset();$('editId').value=e?.id||'';$('modalTitle').textContent=e?'تعديل المصروف':'مصروف جديد';$('label').value=e?.label||'';$('amount').value=e?.amount||'';$('date').value=e?.date||iso();$('category').value=e?.category||'Alimentation';$('note').value=e?.note||'';$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}
 $('expenseForm').onsubmit=ev=>{ev.preventDefault();let id=$('editId').value;let item={id:id||String(Date.now()),label:$('label').value.trim(),amount:Number($('amount').value),date:$('date').value,category:$('category').value,note:$('note').value.trim()};if(!item.label||item.amount<=0)return;if(id)expenses=expenses.map(e=>e.id===id?item:e);else expenses.push(item);closeModal();persist()};
-function deleteExpense(id){if(confirm('Supprimer cette dépense ?')){expenses=expenses.filter(e=>e.id!==id);persist()}}
-function itemHTML(e){return `<div class="expense"><div class="emoji">${catEmoji(e.category)}</div><div class="expinfo"><div class="expname">${esc(e.label)}</div><div class="expmeta">${esc(e.category)} · ${e.date}${e.note?' · '+esc(e.note):''}</div><div class="actions"><button class="smallbtn" onclick="editExpense('${e.id}')">Modifier</button><button class="smallbtn" onclick="deleteExpense('${e.id}')">Supprimer</button></div></div><div class="amount">${money(e.amount)}</div></div>`}
+function deleteExpense(id){if(confirm('حذف cette dépense ?')){expenses=expenses.filter(e=>e.id!==id);persist()}}
+function itemHTML(e){return `<div class="expense"><div class="emoji">${catEmoji(e.category)}</div><div class="expinfo"><div class="expname">${esc(e.label)}</div><div class="expmeta">${esc(e.category)} · ${e.date}${e.note?' · '+esc(e.note):''}</div><div class="actions"><button class="smallbtn" onclick="editExpense('${e.id}')">تعديل</button><button class="smallbtn" onclick="deleteExpense('${e.id}')">حذف</button></div></div><div class="amount">${money(e.amount)}</div></div>`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function editExpense(id){let e=expenses.find(x=>x.id===id);if(e)openExpenseForm(e)}
-function renderList(el,arr){el.innerHTML=arr.length?arr.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).map(itemHTML).join(''):'<div class="empty">Aucune dépense pour le moment.</div>'}
+function renderList(el,arr){el.innerHTML=arr.length?arr.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).map(itemHTML).join(''):'<div class="empty">إلىcune dépense pour le moment.</div>'}
 function render(){let today=iso(),m=today.slice(0,7),y=today.slice(0,4),mt=expenses.filter(e=>monthKey(e.date)===m);$('heroTotal').textContent=money(sum(mt));$('heroCount').textContent=mt.length+' opération'+(mt.length>1?'s':'');$('todayTotal').textContent=money(sum(expenses.filter(e=>e.date===today)));$('monthTotal').textContent=money(sum(mt));$('yearTotal').textContent=money(sum(expenses.filter(e=>e.date.startsWith(y))));$('allCount').textContent=expenses.length;renderList($('recentList'),expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5));renderBudget()}
 function renderHistory(){let arr=expenses.filter(e=>(!$('searchText').value||e.label.toLowerCase().includes($('searchText').value.toLowerCase())||e.note.toLowerCase().includes($('searchText').value.toLowerCase()))&&(!$('filterCategory').value||e.category===$('filterCategory').value)&&(!$('filterFrom').value||e.date>=$('filterFrom').value)&&(!$('filterTo').value||e.date<=$('filterTo').value));$('filteredSum').textContent='Total : '+money(sum(arr));renderList($('historyList'),arr)}
 ['searchText','filterCategory','filterFrom','filterTo'].forEach(id=>$(id).addEventListener('input',renderHistory));
 function clearFilters(){['searchText','filterCategory','filterFrom','filterTo'].forEach(id=>$(id).value='');renderHistory()}
 function changeMonth(n){statsDate.setMonth(statsDate.getMonth()+n);renderStats()}
-function renderStats(){let m=iso(new Date(statsDate.getFullYear(),statsDate.getMonth(),1)).slice(0,7),arr=expenses.filter(e=>monthKey(e.date)===m),total=sum(arr);$('statsMonth').textContent=new Intl.DateTimeFormat(appLanguage==='ar'?'ar-DZ':'fr-FR',{month:'long',year:'numeric'}).format(statsDate);$('statsTotal').textContent=money(total);let grouped=CATS.map(c=>({name:c[1],emoji:c[0],v:sum(arr.filter(e=>e.category===c[1]))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);$('categoryBars').innerHTML=grouped.length?grouped.map(x=>`<div class="barrow"><div class="barlabel"><span>${x.emoji} ${x.name}</span><b>${money(x.v)} · ${Math.round(x.v/total*100)}%</b></div><div class="track"><div class="fill" style="width:${x.v/total*100}%"></div></div></div>`).join(''):'<div class="empty">Aucune dépense ce mois.</div>';$('categorySummary').innerHTML=grouped.length?grouped.map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${x.emoji} ${x.name}</span><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">Aucune donnée.</div>'}
+function renderStats(){let m=iso(new Date(statsDate.getFullYear(),statsDate.getMonth(),1)).slice(0,7),arr=expenses.filter(e=>monthKey(e.date)===m),total=sum(arr);$('statsMonth').textContent=new Intl.DateTimeFormat('ar-DZ',{month:'long',year:'numeric'}).format(statsDate);$('statsTotal').textContent=money(total);let grouped=CATS.map(c=>({name:c[1],emoji:c[0],v:sum(arr.filter(e=>e.category===c[1]))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);$('categoryBars').innerHTML=grouped.length?grouped.map(x=>`<div class="barrow"><div class="barlabel"><span>${x.emoji} ${x.name}</span><b>${money(x.v)} · ${Math.round(x.v/total*100)}%</b></div><div class="track"><div class="fill" style="width:${x.v/total*100}%"></div></div></div>`).join(''):'<div class="empty">إلىcune dépense ce mois.</div>';$('categorySummary').innerHTML=grouped.length?grouped.map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${x.emoji} ${x.name}</span><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">إلىcune donnée.</div>'}
 function saveBudget(){budget=Math.max(0,Number($('budgetInput').value)||0);persist();alert('Budget enregistré.')}
 function renderBudget(){if(!$('budgetInput'))return;$('budgetInput').value=budget||'';let spent=sum(expenses.filter(e=>monthKey(e.date)===iso().slice(0,7))),left=budget-spent;$('budgetSpent').textContent=money(spent);$('budgetRemaining').textContent=budget?money(left):'Définissez un budget';$('budgetRemaining').style.color=left<0?'var(--red)':'var(--green)';$('budgetFill').style.width=budget?Math.min(100,spent/budget*100)+'%':'0%'}
-function exportData(){let blob=new Blob([JSON.stringify({app:'Mes Dépenses',version:1,expenses,budget},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mes-depenses-sauvegarde-'+iso()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function exportData(){let blob=new Blob([JSON.stringify({app:'مصاريفي',version:1,expenses,budget},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-مصاريفي-'+iso()+'.json';a.click();URL.revokeObjectURL(a.href)}
 $('importFile').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.expenses))throw Error();if(confirm('Importer remplace les données actuelles. Continuer ?')){expenses=d.expenses;budget=Number(d.budget)||0;persist();alert('Sauvegarde importée.')}}catch{alert('Fichier invalide.')}ev.target.value=''}
 function resetAll(){if(confirm('Attention : toutes vos dépenses et votre budget seront supprimés. Continuer ?')&&confirm('Confirmer définitivement ?')){expenses=[];budget=0;persist();alert('Données supprimées.')}}
 fillCategories();render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 
-// Interface bilingue FR / AR. Les données internes restent inchangées.
+// واجهة عربية فقط
+const appLanguage='ar';
 const translations={
-"Votre budget, simplement.":"ميزانيتك، ببساطة.","Total des dépenses ce mois":"إجمالي مصاريف هذا الشهر","opération":"عملية","opérations":"عملية","Accueil":"الرئيسية","Historique":"السجل","Statistiques":"الإحصائيات","Budget":"الميزانية","Données":"البيانات","Aujourd'hui":"اليوم","Ce mois":"هذا الشهر","Cette année":"هذه السنة","Nombre d'opérations":"عدد العمليات","Dépenses récentes":"آخر المصاريف","Tout voir":"عرض الكل","Historique des dépenses":"سجل المصاريف","Rechercher":"بحث","Mot-clé...":"كلمة البحث...","Catégorie":"التصنيف","Toutes":"الكل","Du":"من","Au":"إلى","Effacer les filtres":"مسح عوامل التصفية","Total : ":"المجموع: ","Statistiques":"الإحصائيات","Résumé par catégorie":"ملخص حسب التصنيف","Budget mensuel":"الميزانية الشهرية","Votre budget du mois (DA)":"ميزانيتك لهذا الشهر (دج)","Enregistrer le budget":"حفظ الميزانية","Dépensé ce mois":"المبلغ المصروف هذا الشهر","Reste":"المتبقي","Le budget est un repère personnel. Vous pouvez le modifier à tout moment.":"الميزانية مرجع شخصي ويمكنك تعديلها في أي وقت.","Sauvegarde et données":"النسخ الاحتياطي والبيانات","Vos dépenses sont enregistrées sur cet appareil. L'application fonctionne hors ligne après son premier chargement.":"تُحفظ مصاريفك على هذا الجهاز. يعمل التطبيق دون إنترنت بعد أول تحميل.","Exporter une sauvegarde":"تصدير نسخة احتياطية","Télécharger mes données (.json)":"تحميل بياناتي (.json)","Importer une sauvegarde":"استيراد نسخة احتياطية","Choisir un fichier à importer":"اختيار ملف للاستيراد","Conseil : exportez régulièrement une sauvegarde et conservez-la dans vos fichiers personnels. La désinstallation ou l'effacement des données du navigateur peut supprimer les données locales.":"نصيحة: صدّر نسخة احتياطية بانتظام واحتفظ بها في ملفاتك. قد يؤدي حذف التطبيق أو بيانات المتصفح إلى فقدان البيانات المحلية.","À propos":"حول التطبيق","Version 1.0 · DZD · Stockage local · Fonctionnement hors ligne":"الإصدار 1.0 · دج · تخزين محلي · يعمل دون إنترنت","Supprimer toutes les données":"حذف جميع البيانات","＋ Ajouter une dépense":"＋ إضافة مصروف","Nouvelle dépense":"مصروف جديد","Modifier la dépense":"تعديل المصروف","Fermer ✕":"إغلاق ✕","Libellé *":"اسم المصروف *","Ex : Courses, transport...":"مثال: مشتريات، نقل...","Montant (DA) *":"المبلغ (دج) *","Date *":"التاريخ *","Note (facultatif)":"ملاحظة (اختياري)","Détail...":"تفاصيل...","Enregistrer":"حفظ","Modifier":"تعديل","Supprimer":"حذف","Aucune dépense pour le moment.":"لا توجد مصاريف حاليا.","Aucune dépense ce mois.":"لا توجد مصاريف هذا الشهر.","Aucune donnée.":"لا توجد بيانات.","Alimentation":"المواد الغذائية","Transport":"النقل","Logement":"السكن","Factures":"الفواتير","Vêtements":"الملابس","Téléphone":"الهاتف","Santé":"الصحة","Loisirs":"الترفيه","Cadeaux":"الهدايا","Achats":"المشتريات","Études":"الدراسة","Autres":"أخرى","Toutes":"الكل","Budget enregistré.":"تم حفظ الميزانية.","Définissez un budget":"حدد ميزانية","Supprimer cette dépense ?":"هل تريد حذف هذا المصروف؟","Importer remplace les données actuelles. Continuer ?":"سيؤدي الاستيراد إلى استبدال البيانات الحالية. هل تريد المتابعة؟","Sauvegarde importée.":"تم استيراد النسخة الاحتياطية.","Fichier invalide.":"الملف غير صالح.","Attention : toutes vos dépenses et votre budget seront supprimés. Continuer ?":"تنبيه: سيتم حذف جميع مصاريفك وميزانيتك. هل تريد المتابعة؟","Confirmer définitivement ?":"هل تؤكد الحذف نهائيا؟","Données supprimées.":"تم حذف البيانات.","Ex : 30000":"مثال: 30000"
+"Votre budget, simplement.":"إدارة مصاريفك بسهولة",
+"Total des dépenses ce mois":"إجمالي مصاريف هذا الشهر",
+"opération":"عملية","opérations":"عملية",
+"Accueil":"الرئيسية","Historique":"السجل","Statistiques":"الإحصائيات","Budget":"الميزانية","Données":"البيانات",
+"Aujourd'hui":"اليوم","Ce mois":"هذا الشهر","Cette année":"هذه السنة","Nombre d'opérations":"عدد العمليات",
+"Dépenses récentes":"آخر المصاريف","Tout voir":"عرض الكل","Historique des dépenses":"سجل المصاريف",
+"Rechercher":"بحث","Mot-clé...":"كلمة البحث...","Catégorie":"التصنيف","Toutes":"الكل","Du":"من","Au":"إلى",
+"Effacer les filtres":"مسح عوامل التصفية","Total : ":"المجموع: ","Résumé par catégorie":"ملخص حسب التصنيف",
+"Budget mensuel":"الميزانية الشهرية","Votre budget du mois (DA)":"ميزانيتك لهذا الشهر (دج)",
+"Enregistrer le budget":"حفظ الميزانية","Dépensé ce mois":"المبلغ المصروف هذا الشهر","Reste":"المتبقي",
+"Le budget est un repère personnel. Vous pouvez le modifier à tout moment.":"الميزانية مرجع شخصي ويمكنك تعديلها في أي وقت.",
+"Sauvegarde et données":"النسخ الاحتياطي والبيانات",
+"Vos dépenses sont enregistrées sur cet appareil. L'application fonctionne hors ligne après son premier chargement.":"تُحفظ مصاريفك على هذا الجهاز. يعمل التطبيق دون إنترنت بعد أول تحميل.",
+"Exporter une sauvegarde":"تصدير نسخة احتياطية","Télécharger mes données (.json)":"تحميل بياناتي (.json)",
+"Importer une sauvegarde":"استيراد نسخة احتياطية","Choisir un fichier à importer":"اختيار ملف للاستيراد",
+"Conseil : exportez régulièrement une sauvegarde et conservez-la dans vos fichiers personnels. La désinstallation ou l'effacement des données du navigateur peut supprimer les données locales.":"نصيحة: صدّر نسخة احتياطية بانتظام واحتفظ بها في ملفاتك. قد يؤدي حذف التطبيق أو بيانات المتصفح إلى فقدان البيانات المحلية.",
+"À propos":"حول التطبيق","Version 1.0 · DZD · Stockage local · Fonctionnement hors ligne":"الإصدار 1.0 · الدينار الجزائري · تخزين محلي · يعمل دون إنترنت",
+"Supprimer toutes les données":"حذف جميع البيانات","＋ Ajouter une dépense":"＋ إضافة مصروف",
+"Nouvelle dépense":"مصروف جديد","Modifier la dépense":"تعديل المصروف","Fermer ✕":"إغلاق ✕",
+"Libellé *":"اسم المصروف *","Ex : Courses, transport...":"مثال: مشتريات، نقل...",
+"Montant (DA) *":"المبلغ (دج) *","Date *":"التاريخ *","Note (facultatif)":"ملاحظة (اختياري)",
+"Détail...":"تفاصيل...","Enregistrer":"حفظ","Modifier":"تعديل","Supprimer":"حذف",
+"Aucune dépense pour le moment.":"لا توجد مصاريف حاليا.","Aucune dépense ce mois.":"لا توجد مصاريف هذا الشهر.",
+"Aucune donnée.":"لا توجد بيانات.","Alimentation":"طعام","Transport":"النقل","Logement":"السكن",
+"Factures":"الفواتير","Vêtements":"الملابس","Téléphone":"الهاتف","Santé":"الصحة","Loisirs":"الترفيه",
+"Cadeaux":"الهدايا","Achats":"المشتريات","Études":"الدراسة","Autres":"أخرى",
+"Budget enregistré.":"تم حفظ الميزانية.","Définissez un budget":"حدد ميزانية",
+"Supprimer cette dépense ?":"هل تريد حذف هذا المصروف؟",
+"Importer remplace les données actuelles. Continuer ?":"سيؤدي الاستيراد إلى استبدال البيانات الحالية. هل تريد المتابعة؟",
+"Sauvegarde importée.":"تم استيراد النسخة الاحتياطية.","Fichier invalide.":"الملف غير صالح.",
+"Attention : toutes vos dépenses et votre budget seront supprimés. Continuer ?":"تنبيه: سيتم حذف جميع مصاريفك وميزانيتك. هل تريد المتابعة؟",
+"Confirmer définitivement ?":"هل تؤكد الحذف نهائيا؟","Données supprimées.":"تم حذف البيانات.",
+"Ex : 30000":"مثال: 30000"
 };
-let appLanguage=localStorage.getItem('md_language')||'fr';
 function translateText(value){
  let raw=value;
- if(appLanguage==='ar'){
-  if(translations[raw]!==undefined)return translations[raw];
-  if(/^\d+ opération(s)?$/.test(raw)){let n=raw.match(/^\d+/)[0];return n+' عملية'}
-  if(raw.startsWith('Total : '))return 'المجموع: '+raw.slice(8);
-  for(const [fr,ar] of Object.entries(translations)){if(raw.includes(fr))raw=raw.split(fr).join(ar)}
-  if(raw!==value)return raw;
- } else {
-  const reverse=Object.entries(translations).find(([fr,ar])=>ar===raw);if(reverse)return reverse[0];
-  for(const [fr,ar] of Object.entries(translations)){if(raw.includes(ar))raw=raw.split(ar).join(fr)}
-  if(raw!==value)return raw;
-  if(/^\d+ عملية$/.test(raw))return raw.replace(' عملية',' opération'+(Number(raw.split(' ')[0])>1?'s':''));
-  if(raw.startsWith('المجموع: '))return 'Total : '+raw.slice(9);
- }
+ if(translations[raw]!==undefined)return translations[raw];
+ if(/^\d+ opération(s)?$/.test(raw))return raw.match(/^\d+/)[0]+' عملية';
+ if(raw.startsWith('Total : '))return 'المجموع: '+raw.slice(8);
+ for(const [fr,ar] of Object.entries(translations)){if(raw.includes(fr))raw=raw.split(fr).join(ar)}
  return raw;
 }
 function applyLanguage(){
- document.documentElement.lang=appLanguage;document.documentElement.dir=appLanguage==='ar'?'rtl':'ltr';
- document.body.style.direction=appLanguage==='ar'?'rtl':'ltr';
- document.querySelectorAll('body *').forEach(el=>{for(const node of el.childNodes){if(node.nodeType===Node.TEXT_NODE&&node.nodeValue.trim()){node.nodeValue=translateText(node.nodeValue)}}});
- document.querySelectorAll('[placeholder]').forEach(el=>{let v=el.getAttribute('placeholder');if(appLanguage==='ar'){if(v==='Ex : Courses, transport...')el.placeholder='مثال: مشتريات، نقل...';if(v==='Ex : 30000')el.placeholder='مثال: 30000'}else{if(v==='مثال: مشتريات، نقل...')el.placeholder='Ex : Courses, transport...';if(v==='مثال: 30000')el.placeholder='Ex : 30000'}});
- $('languageToggle').textContent=appLanguage==='fr'?'العربية':'Français';
- $('languageToggle').onclick=()=>{appLanguage=appLanguage==='fr'?'ar':'fr';localStorage.setItem('md_language',appLanguage);applyLanguage();render();if(!$('history').classList.contains('hidden'))renderHistory();if(!$('stats').classList.contains('hidden'))renderStats();};
+ document.documentElement.lang='ar';
+ document.documentElement.dir='rtl';
+ document.body.style.direction='rtl';
+ document.querySelectorAll('body *').forEach(el=>{
+  for(const node of el.childNodes){
+   if(node.nodeType===Node.TEXT_NODE&&node.nodeValue.trim())node.nodeValue=translateText(node.nodeValue);
+  }
+ });
+ document.querySelectorAll('[placeholder]').forEach(el=>{
+  const p=el.getAttribute('placeholder');
+  if(p==='Ex : Courses, transport...')el.placeholder='مثال: مشتريات، نقل...';
+  if(p==='Ex : 30000')el.placeholder='مثال: 30000';
+ });
 }
-const languageObserver=new MutationObserver(records=>{for(const r of records){for(const n of r.addedNodes){if(n.nodeType===Node.TEXT_NODE&&n.nodeValue.trim())n.nodeValue=translateText(n.nodeValue);else if(n.nodeType===Node.ELEMENT_NODE){n.querySelectorAll('*').forEach(el=>{for(const t of el.childNodes)if(t.nodeType===Node.TEXT_NODE&&t.nodeValue.trim())t.nodeValue=translateText(t.nodeValue)});for(const t of n.childNodes)if(t.nodeType===Node.TEXT_NODE&&t.nodeValue.trim())t.nodeValue=translateText(t.nodeValue)}}}});
+const languageObserver=new MutationObserver(records=>{
+ for(const r of records)for(const n of r.addedNodes){
+  if(n.nodeType===Node.TEXT_NODE&&n.nodeValue.trim())n.nodeValue=translateText(n.nodeValue);
+  else if(n.nodeType===Node.ELEMENT_NODE){
+   for(const el of [n,...n.querySelectorAll('*')]){
+    for(const t of el.childNodes)if(t.nodeType===Node.TEXT_NODE&&t.nodeValue.trim())t.nodeValue=translateText(t.nodeValue);
+   }
+  }
+ }
+});
 languageObserver.observe(document.body,{childList:true,subtree:true});
 applyLanguage();
 
