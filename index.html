@@ -123,8 +123,6 @@ const CATS=[
 ];
 const $=id=>document.getElementById(id);
 let expenses=load('md_expenses',[]), budget=load('md_budget',0), statsDate=new Date();
-const oldCategoryNames={Alimentation:'الطعام',Transport:'النقل',Logement:'السكن',Factures:'الفواتير',Vêtements:'الملابس',Téléphone:'الهاتف',Santé:'الصحة',Loisirs:'الترفيه',Cadeaux:'الهدايا',Achats:'المشتريات',Études:'الدراسة',Autres:'أخرى',طعام:'الطعام'};
-expenses=expenses.map(e=>({...e,category:oldCategoryNames[e.category]||e.category}));
 
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function persist(){localStorage.setItem('md_expenses',JSON.stringify(expenses));localStorage.setItem('md_budget',JSON.stringify(budget));render()}
