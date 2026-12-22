@@ -165,18 +165,18 @@ function renderBudget(){
  $('budgetRemaining').style.color=left<0?'var(--red)':'var(--green)';
  $('budgetFill').style.width=budget?Math.min(100,spent/budget*100)+'%':'0%';
 
- // احتساب اليوم وبقية أيام الشهر، مع استثناء الجمعة (5).
+ // احتساب الأيام ابتداءً من الغد حتى نهاية الشهر، مع استثناء الجمعة (5).
  let eligibleDays=0;
  let lastDay=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
- for(let day=today.getDate();day<=lastDay;day++){
+ for(let day=today.getDate()+1;day<=lastDay;day++){
   let date=new Date(today.getFullYear(),today.getMonth(),day);
   if(date.getDay()!==5)eligibleDays++;
  }
  $('dailyBudget').textContent=budget?(eligibleDays>0&&left>0?money(left/eligibleDays):money(0)):'حدد ميزانيتك أولًا';
  $('dailyBudgetInfo').textContent=budget
   ? (left<0?'لقد تجاوزت ميزانيتك بمقدار '+money(Math.abs(left))+'. لا يوجد مبلغ متاح للصرف يوميًا.':
-     eligibleDays>0?'المتبقي '+eligibleDays+' يومًا مؤهلًا حتى نهاية الشهر، دون احتساب أيام الجمعة.':'لا توجد أيام مؤهلة متبقية للصرف في هذا الشهر.')
-  : 'يُحتسب المبلغ على الأيام المتبقية باستثناء أيام الجمعة.';
+     eligibleDays>0?'ابتداءً من الغد، يتبقى '+eligibleDays+' يومًا مؤهلًا حتى نهاية الشهر، دون احتساب أيام الجمعة.':'لا توجد أيام مؤهلة متبقية ابتداءً من الغد في هذا الشهر.')
+  : 'يُحتسب المبلغ ابتداءً من الغد، مع استثناء أيام الجمعة.';
 }
 function exportData(){let blob=new Blob([JSON.stringify({app:'مصاريفي',version:1,expenses,budget},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-مصاريفي-'+iso()+'.json';a.click();URL.revokeObjectURL(a.href)}
 $('importFile').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.expenses))throw Error();if(confirm('سيؤدي الاستيراد إلى استبدال البيانات الحالية. هل تريد المتابعة؟')){expenses=d.expenses;budget=Number(d.budget)||0;persist();alert('تم استيراد النسخة الاحتياطية.')}}catch{alert('الملف غير صالح.')}ev.target.value=''}
